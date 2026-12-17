@@ -10,12 +10,12 @@ output "iam_user_arn" {
 }
 
 resource "aws_instance" "fashion_cube" {
-  ami                    = "ami-0c30b7300f5fb34cd"
-  instance_type          = "t3.micro"
-  subnet_id              = "subnet-0897d902c39277920"
-  vpc_security_group_ids = ["sg-0834dd0804bcede64"]
-  key_name               = "keypairtest"
-  iam_instance_profile   = "FashionCubeEC2Role"
+  ami                    = var.ami_id
+  instance_type          = var.instance_type
+  subnet_id              = var.subnet_id
+  vpc_security_group_ids = [var.security_group_id]
+  key_name               = var.key_name
+  iam_instance_profile   = var.iam_instance_profile
 
   tags = {
     Name = "fashion-cube-demo"
@@ -28,7 +28,7 @@ resource "aws_instance" "fashion_cube" {
 resource "aws_security_group" "fashion_cube_sg" {
   name        = "launch-wizard-18"
   description = "launch-wizard-18 created 2026-11-27T06:31:34.895Z"
-  vpc_id      = "vpc-098b6cf92ea6b4e0e"
+  vpc_id      = var.vpc_id
 
   ingress {
     from_port   = 80
@@ -50,4 +50,13 @@ resource "aws_security_group" "fashion_cube_sg" {
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
+}
+output "ec2_instance_id" {
+  description = "Fashion Cube EC2 instance ID"
+  value       = aws_instance.fashion_cube.id
+}
+
+output "ec2_instance_type" {
+  description = "Fashion Cube EC2 instance type"
+  value       = aws_instance.fashion_cube.instance_type
 }
