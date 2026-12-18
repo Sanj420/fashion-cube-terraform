@@ -48,5 +48,5 @@ variable "vpc_id" {
 variable "create_new_instance" {
   description = "Whether to create a new Fashion Cube EC2 instance"
   type        = bool
-  default     = false
+  default     = true
 }
