@@ -1,10 +1,18 @@
+
 name: Terraform CI
 
 on:
   push:
     branches:
       - main
+
   workflow_dispatch:
+    inputs:
+      apply_changes:
+        description: "Run approval-protected Terraform Apply"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   id-token: write
@@ -45,3 +53,38 @@ jobs:
 
       - name: Terraform Plan
         run: terraform plan -input=false -no-color
+
+  terraform-apply:
+    name: Terraform Apply
+    if: github.event_name == 'workflow_dispatch' && inputs.apply_changes
+    needs: terraform
+    runs-on: ubuntu-latest
+    environment: terraform-apply
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::984381715890:role/FashionCubeTerraformApplyRole
+          aws-region: us-east-1
+
+      - name: Terraform Initialize
+        run: terraform init -input=false
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      - name: Terraform Plan
+        run: terraform plan -input=false -no-color
+
+      - name: Terraform Apply
+        run: terraform apply -input=false -auto-approve
+
