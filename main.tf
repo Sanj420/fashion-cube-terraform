@@ -36,26 +36,26 @@ resource "aws_instance" "fashion_cube_new" {
   iam_instance_profile   = var.iam_instance_profile
 
   user_data = <<-EOF
-    #!/bin/bash
-    set -euxo pipefail
+#!/bin/bash
+set -euxo pipefail
 
-    apt-get update -y
-    apt-get install -y docker.io awscli
+apt-get update -y
+apt-get install -y docker.io awscli
 
-    systemctl enable --now docker
+systemctl enable --now docker
 
-    aws ecr get-login-password --region us-east-1 | \
-      docker login --username AWS --password-stdin \
-      984381715890.dkr.ecr.us-east-1.amazonaws.com
+aws ecr get-login-password --region us-east-1 | \
+  docker login --username AWS --password-stdin \
+  984381715890.dkr.ecr.us-east-1.amazonaws.com
 
-    docker pull 984381715890.dkr.ecr.us-east-1.amazonaws.com/fashion-cube:latest
+docker pull 984381715890.dkr.ecr.us-east-1.amazonaws.com/fashion-cube:latest
 docker rm -f fashion-cube || true
-    docker run -d \
+docker run -d \
       --name fashion-cube \
       --restart unless-stopped \
       -p 80:80 \
       984381715890.dkr.ecr.us-east-1.amazonaws.com/fashion-cube:latest
-  EOF
+EOF
 
   tags = {
     Name = "fashion-cube-new"
