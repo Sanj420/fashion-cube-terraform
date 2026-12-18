@@ -79,3 +79,23 @@ output "ec2_instance_type" {
   description = "Fashion Cube EC2 instance type"
   value       = aws_instance.fashion_cube.instance_type
 }
+
+resource "aws_ami_from_instance" "fashion_cube_ami" {
+  name               = "fashion-cube-ami-20261218"
+  source_instance_id = aws_instance.fashion_cube.id
+
+  tags = {
+    Name        = "fashion-cube-ami"
+    Environment = "learning"
+    Project     = "fashion-cube"
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+output "fashion_cube_ami_id" {
+  description = "AMI ID created from the Fashion Cube EC2 instance"
+  value       = aws_ami_from_instance.fashion_cube_ami.id
+}
