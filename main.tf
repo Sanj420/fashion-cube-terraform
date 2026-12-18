@@ -49,7 +49,7 @@ resource "aws_instance" "fashion_cube_new" {
       984381715890.dkr.ecr.us-east-1.amazonaws.com
 
     docker pull 984381715890.dkr.ecr.us-east-1.amazonaws.com/fashion-cube:latest
-
+docker rm -f fashion-cube || true
     docker run -d \
       --name fashion-cube \
       --restart unless-stopped \
