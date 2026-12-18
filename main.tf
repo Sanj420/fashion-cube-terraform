@@ -25,6 +25,25 @@ resource "aws_instance" "fashion_cube" {
   }
 }
 
+resource "aws_instance" "fashion_cube_new" {
+  count = var.create_new_instance ? 1 : 0
+
+  ami                    = var.ami_id
+  instance_type          = "t3.micro"
+  subnet_id              = var.subnet_id
+  vpc_security_group_ids = [var.security_group_id]
+  key_name               = var.key_name
+  iam_instance_profile   = var.iam_instance_profile
+
+  tags = {
+    Name = "fashion-cube-new"
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
 resource "aws_security_group" "fashion_cube_sg" {
   name        = "launch-wizard-18"
   description = "launch-wizard-18 created 2026-11-27T06:31:34.895Z"

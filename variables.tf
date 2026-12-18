@@ -45,3 +45,8 @@ variable "vpc_id" {
   type        = string
   default     = "vpc-098b6cf92ea6b4e0e"
 }
+variable "create_new_instance" {
+  description = "Whether to create a new Fashion Cube EC2 instance"
+  type        = bool
+  default     = false
+}
